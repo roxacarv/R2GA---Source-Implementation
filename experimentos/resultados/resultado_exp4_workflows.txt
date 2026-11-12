@@ -1,0 +1,7 @@
+100000 aval., 20 sementes. Ganho % sobre HEFT; * melhor / ! pior que baseline (p<.05)
+                            Montage_25 Epigenomics_24        Ligo_30    Montage_100 Epigenomics_100       Ligo_100   média
+A baseline                      0.21%          9.13%          5.76%          0.63%          0.14%          0.53%     2.74%
+M1 μ+λ                          0.21%          9.26%*         5.57%          0.65%          0.24%          0.63%     2.76%
+H1 híbrida 50%                  0.18%!         9.06%          5.68%          0.68%*         0.08%          0.32%!    2.67%
+AD adaptativa                   0.20%          9.14%          5.66%          0.66%          0.16%          0.47%     2.72%
+S5 μ+λ+torneio+adapt.           0.21%          9.23%          5.49%          0.67%          0.14%          0.54%     2.71%

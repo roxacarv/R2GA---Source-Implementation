@@ -1,0 +1,6 @@
+50000 aval. totais, 15 sementes. Hipervolume normalizado (maior é melhor). * = NSGA-II melhor (p<.05), ! = pior
+                         n30P4         n60P4        n100P4   Montage_100      Ligo_100
+NSGA-II            0.766±0.022   0.648±0.013   0.643±0.012   0.616±0.003   0.520±0.008
+R2GA-ponderado     0.710±0.011   0.550±0.022   0.530±0.015   0.511±0.011   0.412±0.013
+p NSGA-II>WS            0.0000        0.0000        0.0000        0.0000        0.0000
+|frente| NSGA/WS         55/38         77/43         77/40        187/74        125/47

@@ -1,0 +1,9 @@
+# Documentação de agentes e notas locais: apenas README.md é versionado
+*.md
+!README.md
+
+# Artefatos gerados
+__pycache__/
+*.pyc
+*.pkl
+node_modules/
