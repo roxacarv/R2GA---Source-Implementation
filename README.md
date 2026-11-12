@@ -24,7 +24,7 @@ Este fork preserva a implementação original acima e adiciona: (1) ajustes mín
 | `experimentos/workflows.py` | Leitor dos XMLs de `R2GA/` (mesma regra de `readfile` em `R2GA/UTIL/genericutils.py`) |
 | `experimentos/experimento*.py` | Experimentos 1 a 7 |
 | `experimentos/resultados/` | Saídas textuais dos experimentos |
-| `experimentos/slides/` | Resumo dos experimentos (`.pptx`, `.pdf`) e script gerador `build_2va.js` |
+| `experimentos/slides/` | `R2GA_2VA_experimentos` (resumo dos 7 experimentos) e `R2GA_multiobjetivo` (do mono-objetivo ao NSGA-II com Pareto), em `.pptx` e `.pdf`, com os scripts geradores `build_2va.js` e `build_multiobjetivo.js` |
 
 ## Ajustes no código dos autores
 
@@ -146,7 +146,7 @@ python3 experimento7.py             > resultados/resultado_exp7_ablacao.txt    #
 - `experimento7.py` lê `exp6_frentes.pkl` gerado por `experimento6.py` com os mesmos argumentos. Execuções com argumentos diferentes dos padrão (50000, 15) gravam arquivos com sufixo `_ORCAMENTO_SEMENTES`.
 - Resultados determinísticos: dependem apenas das sementes fixas nos scripts.
 - Execução do código dos autores: `cd R2GA && pip install numpy matplotlib && python "illustrative example.py"` (cerca de 2 min). `Appendix 1.py` e `Compare-*.py` executam 9 workflows, 7 algoritmos e 10 repetições (várias horas).
-- Slides: `cd experimentos/slides && npm install pptxgenjs@3.12.0 && node build_2va.js`.
+- Slides: `cd experimentos/slides && npm install pptxgenjs@3.12.0 && node build_2va.js && node build_multiobjetivo.js`.
 
 ## Operadores implementados em `experimentos/ga_lab.py`
 
