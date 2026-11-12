@@ -37,7 +37,8 @@ def calculate_cost(scheduling_list):
     cost = 0.0
     for task in scheduling_list.list.keys():
         assigned_processor = task.assignment.assigned_processor
-        cst = task.processor__computation_cost[assigned_processor]
+        # [AJUSTE] a matriz de custo está desativada em init_application; evita KeyError (custo não é usado no makespan)
+        cst = task.processor__computation_cost.get(assigned_processor, 0.0)
         cost += cst
     scheduling_list.cost = cost
     return cost

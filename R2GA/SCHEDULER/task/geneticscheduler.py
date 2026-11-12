@@ -34,7 +34,8 @@ import numpy as np
 class GeneticScheduler(Scheduler):
 
     # sys.stdout = Logger('./result/result_%d.html' % (random.randint(1000, 9999)))
-    sys.stdout = Logger('D:/pycpp/GABUDGET/result/result_task.html')
+    # [AJUSTE] redirecionamento de stdout para caminho Windows desativado: 
+    # sys.stdout = Logger('D:/pycpp/GABUDGET/result/result_task.html')
 
     def schedule(self, sign,app,outfilename,target,st):
         output_path = outfilename
@@ -55,7 +56,7 @@ class GeneticScheduler(Scheduler):
             # print("<br/>generation = %d, makespan = %.2f, cost = %.2f, time = %s" % (k, population[0].makespan, population[0].cost, datetime.now().strftime('%Y-%m-%d %H:%M:%S %f')))
 
             best_ans.append(population[0])
-            if outfilename == 'Appendix 1.txt':
+            if outfilename not in ('Appendix 3.txt', 'Appendix 4.txt'):  # [AJUSTE] antes só contava geração em 'Appendix 1.txt'
                 k = k + 1
             if outfilename=='Appendix 3.txt':
                 if population[0].makespan<=target:

@@ -32,7 +32,8 @@ from time import *
 class wolfScheduler(Scheduler):
 
     # sys.stdout = Logger('./result/result_%d.html' % (random.randint(1000, 9999)))
-    sys.stdout = Logger('D:/pycpp/GABUDGET/result/result_task.html')
+    # [AJUSTE] redirecionamento de stdout para caminho Windows desativado: 
+    # sys.stdout = Logger('D:/pycpp/GABUDGET/result/result_task.html')
 
     #def schedule(self, app,heft_list):
     def schedule(self, app,outfilename,target,st):

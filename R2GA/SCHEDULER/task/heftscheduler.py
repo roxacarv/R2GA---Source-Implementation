@@ -85,4 +85,5 @@ class HeftScheduler(Scheduler):
         #     print_scheduling_list(self.task_scheduling_list)  # 打印原始调度列表
 
         #return makespan * ALPHA + cost * BETA
-        return temp_task_id.extend(temp_processor_id)
+        # [AJUSTE] .extend() devolve None; os chamadores esperam (lista_de_tarefas, lista_de_processadores)
+        return temp_task_id, temp_processor_id
