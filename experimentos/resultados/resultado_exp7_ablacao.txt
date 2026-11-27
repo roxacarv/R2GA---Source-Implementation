@@ -1,16 +1,16 @@
 Hipervolume (maior=melhor), 15 sementes. * = NSGA-II (exp.6) melhor que a linha (p<.05); ! = a linha é melhor
                                          n30P4         n60P4        n100P4   Montage_100      Ligo_100
-NSGA-II (exp.6)                         0.766         0.648         0.643         0.616         0.520 
-NSGA-II sem sementes HEFT               0.636*        0.465*        0.498*        0.419*        0.382*
-WS 5α (10k cada) (exp.6)                0.710*        0.550*        0.530*        0.511*        0.412*
-WS 10α (5k cada)                        0.677*        0.569*        0.546*        0.527*        0.432*
-WS 20α (2,5k cada)                      0.632*        0.550*        0.543*        0.549*        0.448*
-WS 5α (50k cada=250k tot.)              0.774         0.600*        0.590*        0.520*        0.414*
-WS 5α sem sementes (10k cada)           0.597*        0.405*        0.387*        0.443*        0.402*
+NSGA-II (exp.6)                         0.766         0.648         0.643         0.616         0.516 
+NSGA-II sem sementes HEFT               0.636*        0.465*        0.498*        0.418*        0.375*
+WS 5α (10k cada) (exp.6)                0.710*        0.550*        0.530*        0.508*        0.412*
+WS 10α (5k cada)                        0.677*        0.569*        0.546*        0.529*        0.432*
+WS 20α (2,5k cada)                      0.632*        0.550*        0.543*        0.551*        0.447*
+WS 5α (50k cada=250k tot.)              0.774         0.600*        0.590*        0.521*        0.415*
+WS 5α sem sementes (10k cada)           0.597*        0.405*        0.387*        0.442*        0.406*
 
 Tempo médio por execução (s):
-  NSGA-II sem sementes HEFT          134.2   140.5   149.6   142.7   144.0
-  WS 10α (5k cada)                     8.8    15.0    22.7    22.7    19.9
-  WS 20α (2,5k cada)                   7.5    13.2    23.8    23.6    20.5
-  WS 5α (50k cada=250k tot.)          37.7    63.0    79.0    83.1    65.2
-  WS 5α sem sementes (10k cada)        7.9    13.1    20.6    21.2    17.6
+  NSGA-II sem sementes HEFT          136.1   143.4   151.2   145.4   146.3
+  WS 10α (5k cada)                     7.9    14.5    23.8    23.4    21.5
+  WS 20α (2,5k cada)                   8.3    14.3    23.7    24.4    20.8
+  WS 5α (50k cada=250k tot.)          38.4    64.5    81.6    84.1    69.0
+  WS 5α sem sementes (10k cada)        7.6    13.3    22.4    21.2    17.8
