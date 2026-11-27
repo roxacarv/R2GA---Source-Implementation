@@ -133,8 +133,18 @@ def mut_gauss_oficial_like(c, n, rng, sigma=0.1, **_): # mesmos 2 genes do ofici
 def torneio(pop, fit, k, rng):
     idx = rng.integers(0, len(pop), k); return pop[idx[np.argmin(fit[idx])]]
 
-def ga(inst, cfg, orcamento, seed):
-    """cfg: pais = 'vizinhos' | 'torneio'; sobrev = 'elite50' | 'mu+lambda' | 'geracional';
+def sobreviventes_torneio(fit, N, k, rng):
+    """Índices dos N sobreviventes: o melhor (elite = 1) + N-1 vencedores de torneios de tamanho k,
+    sem reposição (quem vence sai do conjunto, logo ninguém é copiado duas vezes)."""
+    elite = int(np.argmin(fit)); resto = [i for i in range(len(fit)) if i != elite]; sel = [elite]
+    while len(sel) < N:
+        cand = rng.choice(len(resto), k, replace=False)
+        v = min(cand, key=lambda j: fit[resto[j]]); sel.append(resto[v])
+        resto[v] = resto[-1]; resto.pop()
+    return np.array(sel)
+
+def ga(inst, cfg, orcamento, seed, observador=None):
+    """cfg: pais = 'vizinhos' | 'torneio'; sobrev = 'elite50' | 'mu+lambda' | 'geracional' | 'elite1_torneio' (k_sobrev);
             cruz, mut = funções; mut_kw = dict; taxa_cruz, taxa_mut; semente_heft = bool"""
     rng = np.random.default_rng(seed); n = inst['n']; N = cfg.get('pop', 100)
     pop = [rng.random(2 * n) for _ in range(N)]
@@ -142,6 +152,7 @@ def ga(inst, cfg, orcamento, seed):
         _, o, u = heft(inst); pop[0] = codificar(inst, o, u, rng)
     fit = np.array([aptidao(inst, c) for c in pop]); aval = N
     pop = np.array(pop); hist = [(aval, fit.min())]
+    if observador: observador(aval, pop)               # só lê a população; não usa o rng
     while aval < orcamento:
         ordem = np.argsort(fit); pop, fit = pop[ordem], fit[ordem]
         if cfg['sobrev'] == 'elite50':   # baseline: pais = melhores 50%; filhos = outros 50%
@@ -167,6 +178,9 @@ def ga(inst, cfg, orcamento, seed):
         elif cfg['sobrev'] == 'mu+lambda':
             tp, tf = np.vstack([pop, filhos]), np.concatenate([fit, ff]); i = np.argsort(tf)[:N]
             pop, fit = tp[i], tf[i]
+        elif cfg['sobrev'] == 'elite1_torneio':  # 1 elite + (N-1) por torneio em pais+filhos
+            tp, tf = np.vstack([pop, filhos]), np.concatenate([fit, ff])
+            i = sobreviventes_torneio(tf, N, cfg.get('k_sobrev', 2), rng); pop, fit = tp[i], tf[i]
         else:  # geracional com 1 elite
             e = np.argmin(fit); pop2, fit2 = filhos[:N - 1], ff[:N - 1]
             pop, fit = np.vstack([pop[e:e + 1], pop2]), np.concatenate([fit[e:e + 1], fit2])
@@ -176,8 +190,28 @@ def ga(inst, cfg, orcamento, seed):
                 z = mut_fenotipo(pop[b], n, rng, inst=inst, p_reset=0.0); fz = aptidao(inst, z); aval += 1
                 if fz < fit[b]: pop[b], fit[b] = z, fz
         hist.append((aval, fit.min()))
+        if observador: observador(aval, pop)
     return fit.min(), hist
 
+
+def diversidade(inst, pop, ref=None):
+    """Diversidade da população, medida no escalonamento decodificado (comparável entre tamanhos de população).
+    unid  : prob. de 2 indivíduos distintos colocarem a mesma tarefa em unidades diferentes (média nas tarefas)
+    ordem : prob. de 2 indivíduos distintos terem tarefas diferentes na mesma posição da ordem (média nas posições)
+    unicos: fração de escalonamentos distintos
+    gene  : desvio padrão médio por gene (genótipo; população uniforme ≈ 0,289)
+    heft  : fração de tarefas na mesma unidade que a HEFT, média na população (precisa de ref=(ordem, unidades))"""
+    n, N = inst['n'], len(pop); O = np.empty((N, n), int); U = np.empty((N, n), int)
+    for i, c in enumerate(pop):
+        o, u = decodificar(inst, c); O[i] = o; U[i, o] = u
+    def par(M):
+        r = [1 - ((np.bincount(col) / N) ** 2).sum() for col in M.T]
+        return float(np.mean(r)) * N / (N - 1)
+    d = dict(unid=par(U), ordem=par(O), unicos=len({O[i].tobytes() + U[i].tobytes() for i in range(N)}) / N,
+             gene=float(pop.std(axis=0).mean()))
+    if ref is not None:
+        uh = np.empty(n, int); uh[ref[0]] = ref[1]; d['heft'] = float((U == uh).mean())
+    return d
 
 def mut_hibrida(c, n, rng, sigma=0.1, p_reset=0.5, **_):
     """Com prob. p_reset faz o reset uniforme do oficial; senão a perturbação gaussiana."""

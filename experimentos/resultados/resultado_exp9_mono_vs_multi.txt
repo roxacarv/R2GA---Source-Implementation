@@ -1,0 +1,5 @@
+50000 aval., 15 sementes. Ganho % do makespan médio sobre o HEFT. * / ! = mono melhor / pior que NSGA-II (p<.05)
+                                                 n30P4         n60P4        n100P4   Montage_100      Ligo_100   média
+NSGA-II                                         4.88%          1.20%          1.12%          0.06%          0.00%     1.45%
+B pop100 elite50                                7.25%*         2.96%*         3.99%*         0.64%*         0.39%*    3.05%
+C4 pop100 elite1 k=3, pais torneio3             8.93%*         4.18%*         4.97%*         0.60%*         0.21%*    3.78%

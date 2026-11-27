@@ -21,10 +21,10 @@ Este fork preserva a implementação original acima e adiciona: (1) ajustes mín
 |---|---|
 | `experimentos/ga_lab.py` | Instâncias, decodificação, aptidão, HEFT, operadores (cruzamento, mutação) e GA genérico com seleção configurável |
 | `experimentos/moo_lab.py` | Modelo de energia por nível VRF, hipervolume, R²GA de soma ponderada e NSGA-II |
-| `experimentos/workflows.py` | Leitor dos XMLs de `R2GA/` (mesma regra de `readfile` em `R2GA/UTIL/genericutils.py`) |
-| `experimentos/experimento*.py` | Experimentos 1 a 7 |
+| `experimentos/workflows.py` | Conversão dos XMLs de `R2GA/`, lidos pelo `readfile` de `R2GA/UTIL/genericutils.py` |
+| `experimentos/experimento*.py` | Experimentos 1 a 9 |
 | `experimentos/resultados/` | Saídas textuais dos experimentos |
-| `experimentos/slides/` | `R2GA_2VA_experimentos` (resumo dos 7 experimentos) e `R2GA_multiobjetivo` (do mono-objetivo ao NSGA-II com Pareto), em `.pptx` e `.pdf`, com os scripts geradores `build_2va.js` e `build_multiobjetivo.js` |
+| `experimentos/slides/` | `R2GA_2VA_experimentos` (resumo dos experimentos 1 a 7) e `R2GA_multiobjetivo` (do mono-objetivo ao NSGA-II com Pareto), em `.pptx` e `.pdf`, com os scripts geradores `build_2va.js` e `build_multiobjetivo.js`. Números dos exps. 4 a 7 anteriores à troca do leitor de workflows |
 
 ## Ajustes no código dos autores
 
@@ -50,8 +50,8 @@ Verificação com `illustrative example.py` (8 tarefas, 3 unidades, população 
 
 ## Metodologia dos experimentos
 
-- Orçamento medido em avaliações da função de aptidão. 10 mil avaliações para testes rápidos; 100 mil, próximo ao orçamento do código oficial (cerca de 150 mil).
-- 15 a 30 sementes por configuração. Teste de Mann-Whitney contra a linha de base (p < 0,05).
+- Orçamento medido em avaliações da função de aptidão. 10 mil avaliações para testes rápidos; 100 mil, acima do orçamento do código oficial (75.500: 500 iniciais mais 300 gerações com 250 filhos).
+- 15 a 30 sementes por configuração. Teste de Mann-Whitney contra a linha de base (p < 0,05), sem correção para comparações múltiplas.
 - Mono-objetivo: ganho percentual do makespan médio sobre o HEFT por rank. Multiobjetivo: hipervolume normalizado.
 - Instâncias: DAGs aleatórios (30, 60 e 100 tarefas, 4 a 8 unidades) gerados por `gerar_instancia`, e workflows XML do artigo (Montage, Epigenomics, Ligo; 6 unidades, capacidades `[1,1,2,2,3,3]`).
 - Linha de base: elite de 50%, pais vizinhos no ranking, cruzamento de 2 pontos, mutação por reset uniforme, semente HEFT.
@@ -65,10 +65,10 @@ Verificação com `illustrative example.py` (8 tarefas, 3 unidades, população 
 | 1 | μ+λ, torneio, mutação gaussiana, cruzamentos uniforme, aritmético e BLX | 3 DAGs, 10 mil avaliações, 20 sementes, sem teste estatístico | Exploratório. Cruzamentos aritmético e BLX pioram o resultado. A indicação favorável à gaussiana foi revertida no exp. 2 |
 | 2 | Ajuste de σ, mutação híbrida (reset + gaussiana) | 6 DAGs, 10 mil avaliações, 30 sementes | Gaussiana pura pior que o reset (σ=0,02: 1,63%; σ=0,20: 5,14%; baseline: 5,41%). Híbrida: 5,53%. μ+λ + torneio + híbrida: 5,61% |
 | 3 | Mesmas variantes, mutação adaptativa | 6 DAGs, 100 mil avaliações, 20 sementes | Baseline 7,51%; μ+λ 7,53%; μ+λ + torneio + adaptativa 7,44%; híbridas 6,77% a 7,22%; gaussiana σ=0,2 6,67% |
-| 4 | μ+λ, híbrida, adaptativa, μ+λ + torneio + adaptativa | 6 workflows do artigo, 100 mil avaliações, 20 sementes | Todas dentro de ±0,1 p.p. do baseline (média 2,74%) |
-| 5 | Mutação no nível do escalonamento, busca local no melhor indivíduo | 6 DAGs e 3 workflows, 100 mil avaliações, 20 sementes | Baseline 5,28%; variantes 4,57% a 5,11%; várias significativamente piores |
+| 4 | μ+λ, híbrida, adaptativa, μ+λ + torneio + adaptativa | 6 workflows do artigo, 100 mil avaliações, 20 sementes | Todas a no máximo 0,2 p.p. do baseline (média 2,76%; variantes 2,69% a 2,78%) |
+| 5 | Mutação no nível do escalonamento, busca local no melhor indivíduo | 6 DAGs e 3 workflows, 100 mil avaliações, 20 sementes | Baseline 5,29%; variantes 4,57% a 5,11%; todas significativamente piores em ao menos 1 das 9 instâncias, nenhuma melhor |
 
-Ganho do baseline sobre o HEFT por rank nos workflows (exp. 4): Epigenomics_24 9,13%, Ligo_30 5,76%, Montage_25 0,21%, Montage_100 0,63%, Ligo_100 0,53%, Epigenomics_100 0,14%.
+Ganho do baseline sobre o HEFT por rank nos workflows (exp. 4): Epigenomics_24 9,23%, Ligo_30 5,65%, Montage_25 0,22%, Montage_100 0,67%, Ligo_100 0,54%, Epigenomics_100 0,25%.
 
 Conclusões do bloco mono-objetivo:
 
@@ -87,26 +87,74 @@ Conclusões do bloco mono-objetivo:
 
 | | n30 | n60 | n100 | Montage_100 | Ligo_100 |
 |---|---|---|---|---|---|
-| NSGA-II | 0,766 | 0,648 | 0,643 | 0,616 | 0,520 |
-| R²GA ponderado (5 α) | 0,710 | 0,550 | 0,530 | 0,511 | 0,412 |
+| NSGA-II | 0,766 | 0,648 | 0,643 | 0,616 | 0,516 |
+| R²GA ponderado (5 α) | 0,710 | 0,550 | 0,530 | 0,508 | 0,412 |
 
-Tamanho médio da frente: 55 a 187 pontos (NSGA-II) contra 38 a 74 (ponderado).
+Tamanho médio da frente: 55 a 183 pontos (NSGA-II) contra 38 a 79 (ponderado).
 
 **Experimento 7 (ablação)** (hipervolume):
 
 | Variante | n30 | n60 | n100 | Montage_100 | Ligo_100 |
 |---|---|---|---|---|---|
-| NSGA-II | 0,766 | 0,648 | 0,643 | 0,616 | 0,520 |
-| Ponderado 5 α | 0,710 | 0,550 | 0,530 | 0,511 | 0,412 |
-| Ponderado 10 α | 0,677 | 0,569 | 0,546 | 0,527 | 0,432 |
-| Ponderado 20 α | 0,632 | 0,550 | 0,543 | 0,549 | 0,448 |
-| Ponderado 5 α, 250 mil avaliações | 0,774 | 0,600 | 0,590 | 0,520 | 0,414 |
-| NSGA-II sem sementes HEFT | 0,636 | 0,465 | 0,498 | 0,419 | 0,382 |
-| Ponderado 5 α sem sementes | 0,597 | 0,405 | 0,387 | 0,443 | 0,402 |
+| NSGA-II | 0,766 | 0,648 | 0,643 | 0,616 | 0,516 |
+| Ponderado 5 α | 0,710 | 0,550 | 0,530 | 0,508 | 0,412 |
+| Ponderado 10 α | 0,677 | 0,569 | 0,546 | 0,529 | 0,432 |
+| Ponderado 20 α | 0,632 | 0,550 | 0,543 | 0,551 | 0,447 |
+| Ponderado 5 α, 250 mil avaliações | 0,774 | 0,600 | 0,590 | 0,521 | 0,415 |
+| NSGA-II sem sementes HEFT | 0,636 | 0,465 | 0,498 | 0,418 | 0,375 |
+| Ponderado 5 α sem sementes | 0,597 | 0,405 | 0,387 | 0,442 | 0,406 |
 
 - O NSGA-II supera todas as versões do ponderado em 4 de 5 instâncias, inclusive com 5 vezes o orçamento (empate em n30).
-- As sementes HEFT respondem por parte relevante do hipervolume. Sem sementes, o NSGA-II supera o ponderado em n30, n60 e n100 (p < 0,02) e não supera em Montage_100 e Ligo_100 (p ≈ 0,07).
-- Tempo por execução: cerca de 140 s (NSGA-II) contra 8 a 23 s (ponderado, mesmo orçamento), de 7 a 17 vezes mais lento. A ordenação por dominância é O(N²) em Python puro.
+- As sementes HEFT respondem por parte relevante do hipervolume. Sem sementes, o NSGA-II supera o ponderado em n30, n60 e n100 (p < 0,02) é pior em Ligo_100 (p = 0,006) e fica no limite em Montage_100 (p = 0,07).
+- Tempo por execução: cerca de 140 s (NSGA-II) contra 8 a 24 s (ponderado, mesmo orçamento), de 7 a 17 vezes mais lento. A ordenação por dominância é O(N²) em Python puro.
+
+### Elitismo 1, população menor e semente HEFT (experimento 8)
+
+100 mil avaliações, 20 sementes, 9 instâncias (6 DAGs, Montage_100, Epigenomics_24, Ligo_30), 12 variantes com e sem semente HEFT.
+
+| Etapa | Opção | Origem | Funcionamento |
+|---|---|---|---|
+| Sobreviventes | Elite 50% | Artigo | A metade melhor sobrevive; os filhos ocupam o restante |
+| Sobreviventes | Elite 1 + torneio | Variação | O melhor sobrevive; os demais saem de torneios sem reposição (tamanho k) entre pais e filhos |
+| Pais | Vizinhos | Artigo | Pares consecutivos do ranking, entre os 50% melhores |
+| Pais | Torneio | Variação | Cada pai vence um torneio (tamanho k) em toda a população |
+
+Nas variantes com elite 1 e pais vizinhos, cada par é usado duas vezes. Nas variantes com torneio de pais, k é o mesmo nas duas etapas.
+
+Ganho médio do makespan sobre o HEFT [M]:
+
+| População, elite, k, pais | 10 mil, com HEFT | 100 mil, com HEFT | 100 mil, sem HEFT |
+|---|---|---|---|
+| 500, 50% (artigo) | 3,00% | 7,06% | 7,03% |
+| 100, 50% | 5,38% | 6,81% | 6,48% |
+| 100, 1, k=2, vizinhos | 4,62% | 6,58% | 6,59% |
+| 100, 1, k=3, vizinhos | 4,95% | 6,89% | 6,51% |
+| 100, 1, k=2, torneio | 4,15% | 6,24% | 6,55% |
+| 100, 1, k=3, torneio | 5,02% | 7,06% | 7,14% |
+| 50, 50% | 5,49% | 6,59% | 4,77% |
+| 50, 1, k=2, vizinhos | 4,88% | 6,46% | 6,15% |
+| 50, 1, k=3, vizinhos | 5,32% | 6,72% | 6,43% |
+| 200, 50% | 4,97% | 6,93% | 7,14% |
+| 200, 1, k=2, vizinhos | 3,79% | 6,49% | 6,80% |
+| 200, 1, k=3, vizinhos | 4,35% | 7,00% | 6,90% |
+
+- Elite 1 sem vantagem clara: a melhor variante supera a de população 100 com elite 50% em 3 instâncias e perde em 2.
+- Populações de 50 e 100 convergem mais rápido que a de 500; com 100 mil avaliações a diferença desaparece ou se inverte.
+- O efeito da semente HEFT depende da instância (n100P4c0.5, população 100, elite 50%: 5,59% com a semente e 12,94% sem; n60P8c2.0: 6,72% e -1,43%). Ocorre também com elite 50%.
+- Tarefas na mesma unidade da HEFT ao fim da busca: 46% a 57% com a semente, 27% a 29% sem.
+- As variantes com k=2 preservam mais diversidade sem melhorar o makespan.
+
+### Makespan: mono-objetivo contra NSGA-II (experimento 9)
+
+50 mil avaliações, 15 sementes, instâncias do experimento 6. NSGA-II representado pelo menor makespan da frente. Ganho sobre o HEFT [M]:
+
+| Algoritmo | n30 | n60 | n100 | Montage_100 | Ligo_100 | Média |
+|---|---|---|---|---|---|---|
+| NSGA-II | 4,88% | 1,20% | 1,12% | 0,06% | 0,00% | 1,45% |
+| Mono, 100, elite 50% | 7,25% | 2,96% | 3,99% | 0,64% | 0,39% | 3,05% |
+| Mono, 100, elite 1, k=3, torneio | 8,93% | 4,18% | 4,97% | 0,60% | 0,21% | 3,78% |
+
+As duas variantes mono-objetivo são melhores que o NSGA-II nas 5 instâncias (p < 0,05).
 
 ## Limitações
 
@@ -131,6 +179,7 @@ python3 experimento4.py 3000 2
 python3 experimento5.py 3000 2
 python3 experimento6.py 5000 2
 python3 experimento7.py 5000 2
+python3 experimento8.py 2000 2
 
 # Reprodução completa (16 núcleos)
 python3 experimento.py  10000 20    > resultados/resultado_exp1.txt            # ~2 min
@@ -140,9 +189,13 @@ python3 experimento4.py 100000 20   > resultados/resultado_exp4_workflows.txt  #
 python3 experimento5.py 100000 20   > resultados/resultado_exp5_fenotipo.txt   # ~40 min
 python3 experimento6.py 50000 15    > resultados/resultado_exp6_nsga2.txt      # ~12 min
 python3 experimento7.py             > resultados/resultado_exp7_ablacao.txt    # ~22 min
+python3 experimento8.py 100000 20   > resultados/resultado_exp8_torneio.txt    # ~1h45
+python3 experimento9.py             > resultados/resultado_exp9_mono_vs_multi.txt  # ~2 min, requer exp6_frentes.pkl
 ```
 
 - Cada script imprime a tabela somente ao final.
+- `experimento8.py` grava `exp8_parcial_ORCAMENTO_SEMENTES.pkl` (cerca de 150 MB na execução completa) e retoma execuções interrompidas. Apagar o arquivo após alterar o algoritmo ou as instâncias.
+- `experimento9.py` não tem versão de teste rápido.
 - `experimento7.py` lê `exp6_frentes.pkl` gerado por `experimento6.py` com os mesmos argumentos. Execuções com argumentos diferentes dos padrão (50000, 15) gravam arquivos com sufixo `_ORCAMENTO_SEMENTES`.
 - Resultados determinísticos: dependem apenas das sementes fixas nos scripts.
 - Execução do código dos autores: `cd R2GA && pip install numpy matplotlib && python "illustrative example.py"` (cerca de 2 min). `Appendix 1.py` e `Compare-*.py` executam 9 workflows, 7 algoritmos e 10 repetições (várias horas).
@@ -152,8 +205,9 @@ python3 experimento7.py             > resultados/resultado_exp7_ablacao.txt    #
 
 | Categoria | Implementações |
 |---|---|
-| Sobreviventes | `elite50` (original), `mu+lambda` (steady state), `geracional` com 1 elite |
+| Sobreviventes | `elite50` (original), `mu+lambda` (steady state), `geracional` com 1 elite, `elite1_torneio` (`k_sobrev`) |
 | Pais | pares vizinhos do ranking (original), torneio de tamanho `k` |
 | Cruzamento | 2 pontos (original), uniforme, aritmético, BLX-α |
 | Mutação | reset uniforme (original), gaussiana (`mut_gauss`, `mut_gauss_oficial_like`), híbrida (`mut_hibrida`), adaptativa (`mut_adaptativa`), no nível do escalonamento (`mut_fenotipo`) |
 | Busca local | `bl` em `cfg`: tentativas de `mut_fenotipo` no melhor indivíduo, contadas no orçamento |
+| Diversidade | `diversidade`, chamada pelo parâmetro `observador` de `ga` (não altera o gerador aleatório) |

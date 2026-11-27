@@ -1,0 +1,360 @@
+100000 avaliações, 20 sementes. Ganho % do makespan médio sobre o HEFT (maior é melhor).
+* melhor / ! pior que a base (Mann-Whitney p<.05, sem correção para comparações múltiplas)
+
+== até 10000 avaliações | com HEFT, base = B pop100
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper)                                8.57%!          4.08%!          3.17%!          0.48%!          0.72%!          0.00%!          0.12%!          8.18%!          1.73%!    3.00%
+B pop100 elite50                                       14.60%           6.03%           6.52%           2.61%           3.56%           0.22%           0.35%           9.27%           5.22%     5.38%
+C1 pop100 elite1 k=2, pais vizinhos                    13.39%!          5.43%!          4.91%!          0.90%!          2.25%!          0.05%!          0.22%!          9.28%           5.17%     4.62%
+C2 pop100 elite1 k=3, pais vizinhos                    13.02%!          5.95%           5.69%!          1.75%!          3.11%!          0.06%!          0.30%!          9.26%           5.37%     4.95%
+C3 pop100 elite1 k=2, pais torneio2                    13.96%           5.19%!          3.14%!          0.06%!          0.91%!          0.01%!          0.15%!          9.22%!          4.69%     4.15%
+C4 pop100 elite1 k=3, pais torneio3                    12.89%!          6.10%           6.23%           2.09%           2.80%!          0.05%!          0.31%!          9.34%           5.37%     5.02%
+B pop50 elite50                                        12.80%           5.93%           7.47%*          3.93%*          4.01%*          0.50%*          0.43%*          8.99%!          5.33%     5.49%
+C1 pop50 elite1 k=2, pais vizinhos                     14.19%           5.79%           5.46%!          1.36%!          2.26%!          0.03%!          0.22%!          9.15%           5.45%     4.88%
+C2 pop50 elite1 k=3, pais vizinhos                     13.38%!          5.82%           7.36%*          2.77%           3.50%           0.10%!          0.36%           9.18%           5.38%     5.32%
+B pop200 elite50                                       13.46%           6.01%           5.19%!          2.23%           3.01%!          0.09%!          0.28%!          9.30%           5.18%     4.97%
+C1 pop200 elite1 k=2, pais vizinhos                    11.48%!          5.08%!          3.30%!          0.67%!          1.39%!          0.01%!          0.14%!          8.95%!          3.13%!    3.79%
+C2 pop200 elite1 k=3, pais vizinhos                    12.96%!          5.16%!          4.04%!          1.06%!          2.24%!          0.01%!          0.20%!          9.09%!          4.36%!    4.35%
+
+== até 10000 avaliações | sem HEFT, base = B pop100 sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    10.13%!          2.68%!        -19.63%!        -25.89%!        -10.68%!        -40.13%!         -7.06%!          8.54%!          1.02%!   -9.00%
+B pop100 elite50 | sem HEFT                            14.75%           5.72%          -1.38%         -11.93%           4.28%         -10.20%          -1.41%           9.23%           5.85%     1.66%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         14.42%           4.31%          -3.70%         -16.54%!          2.01%!        -17.20%!         -1.59%           9.26%           5.32%!   -0.41%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.33%           5.72%          -2.15%         -15.48%           2.43%!        -14.34%!         -2.36%!          9.19%           5.65%     0.33%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         14.44%           5.74%          -8.59%!        -17.06%!         -0.71%!        -20.03%!         -2.22%!          9.18%!          4.79%!   -1.61%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         13.76%           7.40%          -1.76%         -11.92%           3.46%         -13.79%!         -1.24%           9.32%           5.81%     1.23%
+B pop50 elite50 | sem HEFT                             12.34%!          3.83%          -1.19%          -9.58%           5.72%*         -7.72%*         -2.25%           9.16%           5.55%!    1.76%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.07%!          2.93%!         -2.01%         -13.93%           3.78%         -12.91%!         -2.70%           9.18%           5.80%     0.36%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.70%!          3.85%          -1.59%          -9.18%           4.79%          -9.69%          -2.55%           9.32%           5.88%     1.50%
+B pop200 elite50 | sem HEFT                            14.41%           7.33%          -4.58%         -15.59%!          1.18%!        -20.31%!         -1.26%           9.17%           5.69%!   -0.44%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         13.72%           4.65%         -13.53%!        -20.23%!         -4.90%!        -26.54%!         -4.36%!          8.89%!          3.66%!   -4.30%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         14.57%           7.12%          -9.29%!        -20.70%!         -2.29%!        -25.85%!         -2.92%!          9.07%!          4.56%!   -2.86%
+
+== até 10000 avaliações | sem HEFT, base = A sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    10.13%           2.68%         -19.63%         -25.89%         -10.68%         -40.13%          -7.06%           8.54%           1.02%    -9.00%
+B pop100 elite50 | sem HEFT                            14.75%*          5.72%*         -1.38%*        -11.93%*          4.28%*        -10.20%*         -1.41%*          9.23%*          5.85%*    1.66%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         14.42%*          4.31%          -3.70%*        -16.54%*          2.01%*        -17.20%*         -1.59%*          9.26%*          5.32%*   -0.41%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.33%*          5.72%*         -2.15%*        -15.48%*          2.43%*        -14.34%*         -2.36%*          9.19%*          5.65%*    0.33%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         14.44%*          5.74%*         -8.59%*        -17.06%*         -0.71%*        -20.03%*         -2.22%*          9.18%*          4.79%*   -1.61%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         13.76%*          7.40%*         -1.76%*        -11.92%*          3.46%*        -13.79%*         -1.24%*          9.32%*          5.81%*    1.23%
+B pop50 elite50 | sem HEFT                             12.34%*          3.83%          -1.19%*         -9.58%*          5.72%*         -7.72%*         -2.25%*          9.16%*          5.55%*    1.76%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.07%*          2.93%          -2.01%*        -13.93%*          3.78%*        -12.91%*         -2.70%*          9.18%*          5.80%*    0.36%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.70%*          3.85%*         -1.59%*         -9.18%*          4.79%*         -9.69%*         -2.55%*          9.32%*          5.88%*    1.50%
+B pop200 elite50 | sem HEFT                            14.41%*          7.33%*         -4.58%*        -15.59%*          1.18%*        -20.31%*         -1.26%*          9.17%*          5.69%*   -0.44%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         13.72%*          4.65%*        -13.53%*        -20.23%*         -4.90%*        -26.54%*         -4.36%*          8.89%*          3.66%*   -4.30%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         14.57%*          7.12%*         -9.29%*        -20.70%*         -2.29%*        -25.85%*         -2.92%*          9.07%*          4.56%*   -2.86%
+
+== até 10000 avaliações | sem HEFT, base = a MESMA variante com HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    10.13%           2.68%         -19.63%!        -25.89%!        -10.68%!        -40.13%!         -7.06%!          8.54%           1.02%    -9.00%
+B pop100 elite50 | sem HEFT                            14.75%           5.72%          -1.38%!        -11.93%!          4.28%         -10.20%!         -1.41%!          9.23%           5.85%*    1.66%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         14.42%*          4.31%          -3.70%!        -16.54%!          2.01%         -17.20%!         -1.59%!          9.26%           5.32%    -0.41%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.33%           5.72%          -2.15%!        -15.48%!          2.43%         -14.34%!         -2.36%!          9.19%           5.65%     0.33%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         14.44%           5.74%          -8.59%!        -17.06%!         -0.71%!        -20.03%!         -2.22%!          9.18%           4.79%    -1.61%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         13.76%           7.40%*         -1.76%!        -11.92%!          3.46%*        -13.79%!         -1.24%!          9.32%           5.81%*    1.23%
+B pop50 elite50 | sem HEFT                             12.34%           3.83%          -1.19%!         -9.58%!          5.72%*         -7.72%!         -2.25%!          9.16%*          5.55%     1.76%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.07%           2.93%!         -2.01%!        -13.93%!          3.78%*        -12.91%!         -2.70%!          9.18%           5.80%     0.36%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.70%           3.85%          -1.59%!         -9.18%!          4.79%*         -9.69%!         -2.55%!          9.32%           5.88%*    1.50%
+B pop200 elite50 | sem HEFT                            14.41%           7.33%*         -4.58%!        -15.59%!          1.18%!        -20.31%!         -1.26%!          9.17%!          5.69%*   -0.44%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         13.72%           4.65%         -13.53%!        -20.23%!         -4.90%!        -26.54%!         -4.36%!          8.89%           3.66%    -4.30%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         14.57%*          7.12%*         -9.29%!        -20.70%!         -2.29%!        -25.85%!         -2.92%!          9.07%           4.56%    -2.86%
+
+== até 33333 avaliações | com HEFT, base = B pop100
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper)                               15.75%           8.15%*          6.78%!          3.23%!          3.67%!          0.19%!          0.36%!          9.36%           5.79%     5.92%
+B pop100 elite50                                       15.38%           6.18%           9.17%           5.65%           4.93%           0.80%           0.56%           9.27%           5.54%     6.39%
+C1 pop100 elite1 k=2, pais vizinhos                    15.70%           6.68%           8.17%!          2.99%!          3.67%!          0.09%!          0.38%!          9.37%           5.81%*    5.87%
+C2 pop100 elite1 k=3, pais vizinhos                    14.66%           6.65%           9.35%           4.83%!          4.88%           0.30%!          0.51%!          9.31%           5.75%     6.25%
+C3 pop100 elite1 k=2, pais torneio2                    15.45%           7.84%*          6.01%!          1.18%!          2.76%!          0.01%!          0.28%!          9.47%           5.99%*    5.44%
+C4 pop100 elite1 k=3, pais torneio3                    15.10%           7.09%*          9.49%           5.04%!          5.00%           0.19%!          0.53%           9.38%           5.62%     6.38%
+B pop50 elite50                                        14.88%           6.17%           9.27%           5.83%           4.77%           1.06%*          0.58%           8.99%!          5.38%     6.32%
+C1 pop50 elite1 k=2, pais vizinhos                     15.23%           7.18%*          8.26%!          3.29%!          3.62%!          0.07%!          0.40%!          9.23%           5.56%     5.87%
+C2 pop50 elite1 k=3, pais vizinhos                     14.00%           6.78%*          9.55%*          4.84%!          4.95%           0.28%!          0.53%!          9.18%           5.49%     6.18%
+B pop200 elite50                                       15.09%           7.06%           8.63%           5.31%!          4.83%           0.61%!          0.52%!          9.34%           5.91%*    6.37%
+C1 pop200 elite1 k=2, pais vizinhos                    14.43%           7.34%*          6.70%!          2.37%!          3.30%!          0.06%!          0.28%!          9.36%           5.86%*    5.52%
+C2 pop200 elite1 k=3, pais vizinhos                    15.60%           6.76%           8.16%!          3.92%!          4.56%           0.06%!          0.40%!          9.28%           5.72%     6.05%
+
+== até 33333 avaliações | sem HEFT, base = B pop100 sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.06%          11.42%*         -0.60%!         -9.89%!          4.90%!         -9.98%!         -0.27%           9.44%*          5.93%!    3.00%
+B pop100 elite50 | sem HEFT                            15.14%           6.91%           4.12%          -3.81%          10.55%          -0.54%          -0.45%           9.25%           5.98%     5.24%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           7.41%           4.97%          -7.54%           9.70%          -4.98%!         -0.44%           9.33%           6.07%     4.40%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.42%           7.52%           4.77%          -6.65%           9.74%          -2.77%          -1.16%           9.26%           6.06%     4.58%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.56%          10.65%*          2.10%!         -7.61%!          7.91%!         -5.79%!         -0.25%           9.43%*          6.08%     4.23%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.16%           9.54%*          4.89%          -3.05%          10.95%          -2.08%          -0.20%           9.38%           6.10%     5.52%
+B pop50 elite50 | sem HEFT                             12.44%!          4.05%           1.97%          -4.62%           9.73%          -0.35%          -1.70%!          9.19%           5.71%!    4.05%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.88%!          6.44%           4.44%          -7.17%           9.86%          -2.45%!         -2.06%           9.31%           6.04%     4.26%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.74%!          6.00%           4.66%          -3.17%          11.15%          -1.74%          -1.87%           9.38%           6.14%     4.81%
+B pop200 elite50 | sem HEFT                            14.85%          10.30%*          4.36%          -5.57%          10.43%          -4.68%!          0.12%           9.27%           6.06%     5.01%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.44%          11.21%*          0.66%!         -7.51%           8.00%!         -7.88%!         -1.15%           9.29%           5.95%     3.78%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.07%*          3.52%          -8.67%!          8.37%!         -6.25%!         -0.34%           9.33%           6.06%     4.30%
+
+== até 33333 avaliações | sem HEFT, base = A sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.06%          11.42%          -0.60%          -9.89%           4.90%          -9.98%          -0.27%           9.44%           5.93%     3.00%
+B pop100 elite50 | sem HEFT                            15.14%           6.91%!          4.12%*         -3.81%*         10.55%*         -0.54%*         -0.45%           9.25%!          5.98%*    5.24%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           7.41%!          4.97%*         -7.54%           9.70%*         -4.98%*         -0.44%           9.33%!          6.07%*    4.40%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.42%!          7.52%           4.77%*         -6.65%*          9.74%*         -2.77%*         -1.16%           9.26%!          6.06%*    4.58%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.56%          10.65%           2.10%*         -7.61%*          7.91%*         -5.79%*         -0.25%           9.43%           6.08%*    4.23%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.16%!          9.54%           4.89%*         -3.05%*         10.95%*         -2.08%*         -0.20%*          9.38%!          6.10%*    5.52%
+B pop50 elite50 | sem HEFT                             12.44%!          4.05%!          1.97%          -4.62%*          9.73%*         -0.35%*         -1.70%!          9.19%!          5.71%     4.05%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.88%!          6.44%!          4.44%*         -7.17%*          9.86%*         -2.45%*         -2.06%!          9.31%!          6.04%*    4.26%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.74%!          6.00%!          4.66%*         -3.17%*         11.15%*         -1.74%*         -1.87%           9.38%!          6.14%*    4.81%
+B pop200 elite50 | sem HEFT                            14.85%!         10.30%           4.36%*         -5.57%*         10.43%*         -4.68%*          0.12%*          9.27%!          6.06%*    5.01%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.44%          11.21%           0.66%          -7.51%           8.00%*         -7.88%          -1.15%!          9.29%!          5.95%     3.78%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.07%           3.52%*         -8.67%           8.37%*         -6.25%*         -0.34%           9.33%!          6.06%*    4.30%
+
+== até 33333 avaliações | sem HEFT, base = a MESMA variante com HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.06%          11.42%*         -0.60%!         -9.89%!          4.90%*         -9.98%!         -0.27%!          9.44%*          5.93%     3.00%
+B pop100 elite50 | sem HEFT                            15.14%           6.91%           4.12%!         -3.81%!         10.55%*         -0.54%          -0.45%!          9.25%           5.98%*    5.24%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           7.41%*          4.97%!         -7.54%!          9.70%*         -4.98%!         -0.44%!          9.33%           6.07%     4.40%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.42%           7.52%*          4.77%!         -6.65%!          9.74%*         -2.77%!         -1.16%!          9.26%           6.06%     4.58%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.56%          10.65%*          2.10%!         -7.61%!          7.91%*         -5.79%!         -0.25%           9.43%           6.08%     4.23%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.16%           9.54%*          4.89%!         -3.05%!         10.95%*         -2.08%          -0.20%!          9.38%           6.10%*    5.52%
+B pop50 elite50 | sem HEFT                             12.44%!          4.05%           1.97%!         -4.62%!          9.73%*         -0.35%          -1.70%!          9.19%*          5.71%     4.05%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          13.88%!          6.44%           4.44%!         -7.17%!          9.86%*         -2.45%!         -2.06%!          9.31%           6.04%*    4.26%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          12.74%           6.00%           4.66%!         -3.17%!         11.15%*         -1.74%!         -1.87%!          9.38%*          6.14%*    4.81%
+B pop200 elite50 | sem HEFT                            14.85%          10.30%*          4.36%!         -5.57%!         10.43%*         -4.68%!          0.12%!          9.27%           6.06%     5.01%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.44%          11.21%*          0.66%!         -7.51%!          8.00%*         -7.88%!         -1.15%!          9.29%           5.95%     3.78%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.07%*          3.52%!         -8.67%!          8.37%*         -6.25%!         -0.34%!          9.33%           6.06%*    4.30%
+
+== até 100000 avaliações | com HEFT, base = B pop100
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper)                               16.02%           8.97%*          9.65%           6.13%!          5.85%           0.93%!          0.62%!          9.39%           5.97%*    7.06%
+B pop100 elite50                                       15.85%           6.22%           9.90%           6.72%           5.59%           1.46%           0.67%           9.28%           5.64%     6.81%
+C1 pop100 elite1 k=2, pais vizinhos                    16.24%           7.65%*          9.52%           4.81%!          4.99%!          0.24%!          0.51%!          9.38%           5.86%*    6.58%
+C2 pop100 elite1 k=3, pais vizinhos                    15.14%           6.96%*         11.19%*          6.17%!          6.10%*          0.75%!          0.66%           9.31%           5.76%     6.89%
+C3 pop100 elite1 k=2, pais torneio2                    15.81%           9.04%*          7.76%!          3.03%!          4.40%!          0.05%!          0.45%!          9.50%*          6.12%*    6.24%
+C4 pop100 elite1 k=3, pais torneio3                    15.86%           7.48%*         11.02%*          6.43%!          6.40%*          0.59%!          0.70%           9.40%           5.69%     7.06%
+B pop50 elite50                                        15.31%           6.50%           9.86%           6.16%           5.06%           1.35%           0.63%           9.00%!          5.40%     6.59%
+C1 pop50 elite1 k=2, pais vizinhos                     15.54%           7.78%*          9.57%           4.82%!          4.73%!          0.27%!          0.54%!          9.25%           5.67%     6.46%
+C2 pop50 elite1 k=3, pais vizinhos                     14.27%!          7.21%*         10.65%*          6.16%!          6.10%           0.69%!          0.64%           9.18%           5.57%     6.72%
+B pop200 elite50                                       15.22%           7.10%          10.32%           6.62%           5.88%           1.23%!          0.67%           9.39%           5.95%*    6.93%
+C1 pop200 elite1 k=2, pais vizinhos                    15.57%           8.96%*          9.05%!          3.81%!          5.05%!          0.20%!          0.44%!          9.38%           5.98%*    6.49%
+C2 pop200 elite1 k=3, pais vizinhos                    15.92%           7.72%*         10.75%*          5.77%!          6.49%*          0.66%!          0.58%!          9.29%           5.80%     7.00%
+
+== até 100000 avaliações | sem HEFT, base = B pop100 sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.10%*         13.50%*          6.98%          -2.58%          12.27%           0.91%!          0.49%*          9.47%*          6.13%     7.03%
+B pop100 elite50 | sem HEFT                            15.25%           7.43%           5.21%          -1.43%          12.94%           3.82%          -0.23%           9.28%           6.01%     6.48%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           8.52%           8.34%*         -2.40%          13.30%           0.98%!          0.05%           9.34%           6.15%     6.59%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.61%           7.99%           7.92%*         -2.49%          13.24%           2.76%          -0.81%           9.29%           6.08%     6.51%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.94%          12.29%*          6.70%          -3.61%          11.43%!          0.50%!          0.11%           9.44%*          6.17%*    6.55%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.27%          10.22%*          7.38%          -0.04%          14.12%           2.59%           0.09%           9.45%*          6.17%     7.14%
+B pop50 elite50 | sem HEFT                             12.92%!          4.27%           2.93%          -3.62%          10.94%!          1.99%          -1.54%!          9.20%           5.82%!    4.77%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          14.74%           8.30%           7.00%          -3.00%          13.39%           1.05%!         -1.69%           9.36%*          6.18%*    6.15%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          13.21%!          6.81%           6.67%          -0.53%          14.10%*          3.57%          -1.48%           9.41%           6.15%     6.43%
+B pop200 elite50 | sem HEFT                            14.85%          10.94%*          7.31%           0.42%          13.12%           1.94%           0.33%*          9.28%           6.06%     7.14%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.48%          12.56%*          7.07%          -1.98%          13.22%          -0.07%!         -0.50%           9.34%           6.12%     6.80%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.84%*          8.10%*         -3.26%          13.34%           0.63%!          0.25%           9.37%           6.15%     6.90%
+
+== até 100000 avaliações | sem HEFT, base = A sem HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.10%          13.50%           6.98%          -2.58%          12.27%           0.91%           0.49%           9.47%           6.13%     7.03%
+B pop100 elite50 | sem HEFT                            15.25%!          7.43%!          5.21%          -1.43%          12.94%           3.82%*         -0.23%!          9.28%!          6.01%     6.48%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           8.52%!          8.34%          -2.40%          13.30%           0.98%           0.05%           9.34%           6.15%     6.59%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.61%!          7.99%!          7.92%          -2.49%          13.24%*          2.76%          -0.81%!          9.29%!          6.08%     6.51%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.94%          12.29%           6.70%          -3.61%          11.43%           0.50%           0.11%           9.44%           6.17%     6.55%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.27%!         10.22%           7.38%          -0.04%*         14.12%*          2.59%           0.09%           9.45%           6.17%     7.14%
+B pop50 elite50 | sem HEFT                             12.92%!          4.27%!          2.93%!         -3.62%          10.94%!          1.99%          -1.54%!          9.20%!          5.82%!    4.77%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          14.74%!          8.30%!          7.00%          -3.00%          13.39%*          1.05%          -1.69%!          9.36%           6.18%     6.15%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          13.21%!          6.81%!          6.67%          -0.53%          14.10%*          3.57%*         -1.48%!          9.41%!          6.15%     6.43%
+B pop200 elite50 | sem HEFT                            14.85%!         10.94%!          7.31%           0.42%          13.12%           1.94%           0.33%           9.28%!          6.06%     7.14%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.48%          12.56%           7.07%          -1.98%          13.22%*         -0.07%          -0.50%!          9.34%!          6.12%     6.80%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.84%           8.10%          -3.26%          13.34%*          0.63%           0.25%           9.37%!          6.15%     6.90%
+
+== até 100000 avaliações | sem HEFT, base = a MESMA variante com HEFT
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30   média
+A pop500 elite50 (paper) | sem HEFT                    16.10%          13.50%*          6.98%!         -2.58%!         12.27%*          0.91%           0.49%           9.47%*          6.13%     7.03%
+B pop100 elite50 | sem HEFT                            15.25%           7.43%*          5.21%!         -1.43%!         12.94%*          3.82%*         -0.23%!          9.28%           6.01%*    6.48%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT         15.06%           8.52%*          8.34%          -2.40%!         13.30%*          0.98%           0.05%           9.34%           6.15%     6.59%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT         14.61%           7.99%*          7.92%!         -2.49%!         13.24%*          2.76%*         -0.81%!          9.29%           6.08%     6.51%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT         15.94%          12.29%*          6.70%          -3.61%!         11.43%*          0.50%           0.11%           9.44%           6.17%     6.55%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT         14.27%!         10.22%*          7.38%!         -0.04%!         14.12%*          2.59%           0.09%!          9.45%           6.17%*    7.14%
+B pop50 elite50 | sem HEFT                             12.92%!          4.27%           2.93%!         -3.62%!         10.94%*          1.99%          -1.54%!          9.20%*          5.82%*    4.77%
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT          14.74%           8.30%           7.00%!         -3.00%!         13.39%*          1.05%          -1.69%!          9.36%*          6.18%*    6.15%
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT          13.21%           6.81%           6.67%!         -0.53%!         14.10%*          3.57%*         -1.48%!          9.41%*          6.15%*    6.43%
+B pop200 elite50 | sem HEFT                            14.85%          10.94%*          7.31%!          0.42%!         13.12%*          1.94%           0.33%!          9.28%           6.06%     7.14%
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT         15.48%          12.56%*          7.07%          -1.98%!         13.22%*         -0.07%          -0.50%!          9.34%           6.12%     6.80%
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT         15.65%          11.84%*          8.10%!         -3.26%!         13.34%*          0.63%           0.25%           9.37%           6.15%*    6.90%
+
+== avaliações até o melhor ficar abaixo do makespan da HEFT (mediana; - = metade ou mais não supera)
+                                                     n30P4c0.5       n30P4c2.0       n60P4c1.0       n60P8c2.0      n100P4c0.5      n100P8c1.0     Montage_100  Epigenomics_24         Ligo_30
+A pop500 elite50 (paper)                                  5250            5125            4125            9375            7500           27500            3750            2250            8375
+B pop100 elite50                                           975            1100             975            2600            1175            7175             800             825            1675
+C1 pop100 elite1 k=2, pais vizinhos                       1450            1500            1300            5450            1700           26950             950            1050            3500
+C2 pop100 elite1 k=3, pais vizinhos                       1250            1100            1100            3750            1500           20550             850             750            2400
+C3 pop100 elite1 k=2, pais torneio2                       2600            3050            2550           21750            5050               -            2150            1200            3900
+C4 pop100 elite1 k=3, pais torneio3                       1300            1550            1300            3850            2100           20900            1100             600            2050
+B pop50 elite50                                            438             475             450            1038             800            3600             450             500            1000
+C1 pop50 elite1 k=2, pais vizinhos                         750             800             675            4100            1350           46350             750             575            1200
+C2 pop50 elite1 k=3, pais vizinhos                         700             725             575            1850            1025           17250             675             600             900
+B pop200 elite50                                          2750            2050            1550            3550            2800           11700            1700            1300            3750
+C1 pop200 elite1 k=2, pais vizinhos                       3100            3200            2400            9400            3900           73000            1800            1600            7100
+C2 pop200 elite1 k=3, pais vizinhos                       2400            2400            2500            5800            2800           47800            1800            1500            4600
+A pop500 elite50 (paper) | sem HEFT                       4875            7875           35125               -           20625               -           36125            1875            8625
+B pop100 elite50 | sem HEFT                               1200            2700           15125               -            6000           34200               -             975            1900
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            1650            3850           12650               -            7700           85150           27200             800            2900
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            1500            3150           13700               -            6700           62900               -             900            2300
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            2400            4900           20950               -            9850           85900           24700            1100            4450
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            1500            2750           11200           52000            6600           55100           21000             850            2200
+B pop50 elite50 | sem HEFT                                 612            1712           14912               -            3875           49075               -             525            1112
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT             1000            4025           13275               -            5750           71575               -             600            1625
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT              900            2925           13375           82550            5025           50400           71450             475            1625
+B pop200 elite50 | sem HEFT                               2400            4250           14100           58900            9200           66000           18700            1200            3150
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT            3200            5800           30200               -           14700               -           65600            1600            6100
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT            3000            5200           23100               -           11500           87000           48400            1200            4600
+
+######## DIVERSIDADE (média sobre instâncias e sementes) por fração do orçamento
+
+== diversidade de unidade (0 = todos iguais)
+                                                     0%      1%      3%     10%     33%    100%
+A pop500 elite50 (paper)                          0.806   0.803   0.730   0.419   0.328   0.293
+B pop100 elite50                                  0.806   0.432   0.313   0.256   0.232   0.221
+C1 pop100 elite1 k=2, pais vizinhos               0.806   0.576   0.391   0.374   0.355   0.348
+C2 pop100 elite1 k=3, pais vizinhos               0.806   0.480   0.304   0.267   0.251   0.243
+C3 pop100 elite1 k=2, pais torneio2               0.806   0.741   0.508   0.426   0.408   0.399
+C4 pop100 elite1 k=3, pais torneio3               0.806   0.587   0.322   0.273   0.253   0.243
+B pop50 elite50                                   0.805   0.311   0.254   0.226   0.206   0.205
+C1 pop50 elite1 k=2, pais vizinhos                0.805   0.388   0.343   0.331   0.321   0.323
+C2 pop50 elite1 k=3, pais vizinhos                0.805   0.304   0.246   0.227   0.222   0.217
+B pop200 elite50                                  0.806   0.734   0.430   0.307   0.261   0.237
+C1 pop200 elite1 k=2, pais vizinhos               0.806   0.794   0.520   0.415   0.400   0.386
+C2 pop200 elite1 k=3, pais vizinhos               0.806   0.790   0.424   0.310   0.282   0.275
+A pop500 elite50 (paper) | sem HEFT               0.806   0.803   0.788   0.590   0.358   0.288
+B pop100 elite50 | sem HEFT                       0.806   0.637   0.386   0.256   0.219   0.204
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT    0.806   0.736   0.481   0.363   0.336   0.322
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT    0.806   0.707   0.422   0.260   0.245   0.237
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT    0.806   0.771   0.651   0.459   0.401   0.383
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT    0.806   0.727   0.458   0.281   0.239   0.227
+B pop50 elite50 | sem HEFT                        0.806   0.352   0.253   0.207   0.191   0.188
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT     0.806   0.525   0.351   0.310   0.297   0.287
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT     0.806   0.472   0.278   0.226   0.209   0.204
+B pop200 elite50 | sem HEFT                       0.806   0.783   0.585   0.339   0.249   0.219
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT    0.806   0.796   0.712   0.478   0.387   0.363
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT    0.806   0.794   0.677   0.382   0.277   0.262
+
+== diversidade de ordem (0 = todos iguais)
+                                                     0%      1%      3%     10%     33%    100%
+A pop500 elite50 (paper)                          0.846   0.845   0.778   0.417   0.317   0.284
+B pop100 elite50                                  0.847   0.442   0.313   0.259   0.238   0.229
+C1 pop100 elite1 k=2, pais vizinhos               0.847   0.601   0.375   0.347   0.329   0.322
+C2 pop100 elite1 k=3, pais vizinhos               0.847   0.489   0.276   0.230   0.211   0.207
+C3 pop100 elite1 k=2, pais torneio2               0.847   0.779   0.499   0.407   0.385   0.379
+C4 pop100 elite1 k=3, pais torneio3               0.847   0.593   0.293   0.233   0.213   0.202
+B pop50 elite50                                   0.848   0.318   0.255   0.233   0.214   0.215
+C1 pop50 elite1 k=2, pais vizinhos                0.848   0.376   0.314   0.300   0.293   0.298
+C2 pop50 elite1 k=3, pais vizinhos                0.848   0.285   0.212   0.185   0.183   0.179
+B pop200 elite50                                  0.847   0.777   0.434   0.300   0.260   0.237
+C1 pop200 elite1 k=2, pais vizinhos               0.847   0.837   0.526   0.386   0.367   0.356
+C2 pop200 elite1 k=3, pais vizinhos               0.847   0.834   0.417   0.271   0.237   0.234
+A pop500 elite50 (paper) | sem HEFT               0.846   0.844   0.829   0.583   0.321   0.262
+B pop100 elite50 | sem HEFT                       0.846   0.640   0.364   0.235   0.206   0.191
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT    0.846   0.750   0.457   0.316   0.289   0.279
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT    0.846   0.720   0.391   0.207   0.188   0.183
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT    0.846   0.792   0.647   0.425   0.365   0.348
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT    0.846   0.735   0.424   0.228   0.186   0.182
+B pop50 elite50 | sem HEFT                        0.847   0.335   0.240   0.200   0.184   0.182
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT     0.847   0.512   0.306   0.266   0.259   0.248
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT     0.847   0.454   0.235   0.177   0.167   0.162
+B pop200 elite50 | sem HEFT                       0.846   0.817   0.572   0.313   0.229   0.203
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT    0.846   0.833   0.731   0.446   0.338   0.311
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT    0.846   0.831   0.688   0.332   0.223   0.207
+
+== fração de escalonamentos distintos
+                                                     0%      1%      3%     10%     33%    100%
+A pop500 elite50 (paper)                          1.000   1.000   0.996   0.953   0.880   0.829
+B pop100 elite50                                  1.000   0.969   0.893   0.806   0.732   0.685
+C1 pop100 elite1 k=2, pais vizinhos               1.000   0.993   0.989   0.987   0.985   0.986
+C2 pop100 elite1 k=3, pais vizinhos               1.000   0.986   0.960   0.946   0.944   0.943
+C3 pop100 elite1 k=2, pais torneio2               1.000   0.999   0.997   0.994   0.995   0.995
+C4 pop100 elite1 k=3, pais torneio3               1.000   0.994   0.982   0.964   0.952   0.948
+B pop50 elite50                                   1.000   0.908   0.823   0.746   0.684   0.672
+C1 pop50 elite1 k=2, pais vizinhos                1.000   0.989   0.984   0.983   0.983   0.983
+C2 pop50 elite1 k=3, pais vizinhos                1.000   0.960   0.943   0.939   0.936   0.930
+B pop200 elite50                                  1.000   0.995   0.963   0.873   0.785   0.720
+C1 pop200 elite1 k=2, pais vizinhos               1.000   0.999   0.994   0.990   0.991   0.989
+C2 pop200 elite1 k=3, pais vizinhos               1.000   0.998   0.981   0.953   0.952   0.951
+A pop500 elite50 (paper) | sem HEFT               1.000   1.000   0.998   0.972   0.913   0.864
+B pop100 elite50 | sem HEFT                       1.000   0.985   0.941   0.856   0.785   0.747
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT    1.000   0.997   0.988   0.981   0.980   0.981
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT    1.000   0.993   0.972   0.932   0.938   0.941
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT    1.000   0.998   0.997   0.995   0.994   0.994
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT    1.000   0.996   0.986   0.960   0.944   0.942
+B pop50 elite50 | sem HEFT                        1.000   0.947   0.873   0.797   0.749   0.740
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT     1.000   0.990   0.983   0.979   0.974   0.977
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT     1.000   0.980   0.951   0.939   0.925   0.923
+B pop200 elite50 | sem HEFT                       1.000   0.997   0.977   0.908   0.810   0.757
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT    1.000   0.999   0.996   0.987   0.986   0.986
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT    1.000   0.999   0.992   0.958   0.947   0.943
+
+== desvio padrão médio por gene (uniforme = 0,289)
+                                                     0%      1%      3%     10%     33%    100%
+A pop500 elite50 (paper)                          0.288   0.287   0.243   0.118   0.091   0.089
+B pop100 elite50                                  0.287   0.110   0.073   0.062   0.056   0.054
+C1 pop100 elite1 k=2, pais vizinhos               0.287   0.160   0.103   0.102   0.098   0.097
+C2 pop100 elite1 k=3, pais vizinhos               0.287   0.133   0.083   0.079   0.081   0.081
+C3 pop100 elite1 k=2, pais torneio2               0.287   0.240   0.140   0.117   0.114   0.112
+C4 pop100 elite1 k=3, pais torneio3               0.287   0.171   0.090   0.082   0.082   0.080
+B pop50 elite50                                   0.286   0.065   0.052   0.047   0.044   0.043
+C1 pop50 elite1 k=2, pais vizinhos                0.286   0.095   0.084   0.084   0.081   0.081
+C2 pop50 elite1 k=3, pais vizinhos                0.286   0.079   0.066   0.067   0.068   0.067
+B pop200 elite50                                  0.288   0.243   0.116   0.080   0.071   0.066
+C1 pop200 elite1 k=2, pais vizinhos               0.288   0.281   0.148   0.116   0.117   0.116
+C2 pop200 elite1 k=3, pais vizinhos               0.288   0.279   0.124   0.093   0.092   0.094
+A pop500 elite50 (paper) | sem HEFT               0.288   0.287   0.279   0.184   0.105   0.094
+B pop100 elite50 | sem HEFT                       0.287   0.195   0.095   0.068   0.062   0.059
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT    0.287   0.241   0.127   0.100   0.099   0.097
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT    0.287   0.231   0.112   0.080   0.084   0.085
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT    0.287   0.259   0.186   0.124   0.114   0.110
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT    0.287   0.236   0.120   0.086   0.084   0.084
+B pop50 elite50 | sem HEFT                        0.285   0.076   0.059   0.051   0.048   0.047
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT     0.285   0.133   0.085   0.083   0.081   0.079
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT     0.285   0.120   0.072   0.071   0.070   0.070
+B pop200 elite50 | sem HEFT                       0.288   0.274   0.174   0.093   0.073   0.068
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT    0.288   0.281   0.233   0.132   0.116   0.114
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT    0.288   0.280   0.218   0.107   0.092   0.095
+
+== fração de tarefas na mesma unidade que a HEFT (acaso = 1/P)
+                                                     0%      1%      3%     10%     33%    100%
+A pop500 elite50 (paper)                          0.196   0.203   0.322   0.605   0.583   0.548
+B pop100 elite50                                  0.203   0.619   0.650   0.606   0.569   0.548
+C1 pop100 elite1 k=2, pais vizinhos               0.203   0.492   0.622   0.564   0.524   0.505
+C2 pop100 elite1 k=3, pais vizinhos               0.203   0.583   0.679   0.618   0.567   0.539
+C3 pop100 elite1 k=2, pais torneio2               0.203   0.303   0.522   0.520   0.484   0.463
+C4 pop100 elite1 k=3, pais torneio3               0.203   0.479   0.664   0.607   0.558   0.528
+B pop50 elite50                                   0.212   0.704   0.650   0.606   0.578   0.565
+C1 pop50 elite1 k=2, pais vizinhos                0.212   0.638   0.615   0.562   0.529   0.511
+C2 pop50 elite1 k=3, pais vizinhos                0.212   0.700   0.660   0.594   0.562   0.544
+B pop200 elite50                                  0.198   0.317   0.599   0.604   0.565   0.543
+C1 pop200 elite1 k=2, pais vizinhos               0.198   0.229   0.541   0.573   0.521   0.496
+C2 pop200 elite1 k=3, pais vizinhos               0.198   0.238   0.624   0.643   0.585   0.544
+A pop500 elite50 (paper) | sem HEFT               0.194   0.200   0.211   0.235   0.270   0.282
+B pop100 elite50 | sem HEFT                       0.195   0.220   0.251   0.276   0.285   0.289
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT    0.195   0.214   0.237   0.262   0.272   0.276
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT    0.195   0.214   0.235   0.261   0.277   0.285
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT    0.195   0.206   0.221   0.248   0.268   0.271
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT    0.195   0.214   0.234   0.265   0.273   0.281
+B pop50 elite50 | sem HEFT                        0.196   0.229   0.249   0.263   0.272   0.273
+C1 pop50 elite1 k=2, pais vizinhos | sem HEFT     0.196   0.226   0.244   0.261   0.270   0.275
+C2 pop50 elite1 k=3, pais vizinhos | sem HEFT     0.196   0.224   0.249   0.264   0.273   0.277
+B pop200 elite50 | sem HEFT                       0.194   0.208   0.230   0.260   0.272   0.276
+C1 pop200 elite1 k=2, pais vizinhos | sem HEFT    0.194   0.204   0.217   0.243   0.271   0.276
+C2 pop200 elite1 k=3, pais vizinhos | sem HEFT    0.194   0.206   0.221   0.246   0.272   0.279
+
+Gerações até o fim do orçamento:
+  A pop500 elite50 (paper)                       398
+  B pop100 elite50                               1998
+  C1 pop100 elite1 k=2, pais vizinhos            999
+  C2 pop100 elite1 k=3, pais vizinhos            999
+  C3 pop100 elite1 k=2, pais torneio2            999
+  C4 pop100 elite1 k=3, pais torneio3            999
+  B pop50 elite50                                3998
+  C1 pop50 elite1 k=2, pais vizinhos             1999
+  C2 pop50 elite1 k=3, pais vizinhos             1999
+  B pop200 elite50                               998
+  C1 pop200 elite1 k=2, pais vizinhos            499
+  C2 pop200 elite1 k=3, pais vizinhos            499
