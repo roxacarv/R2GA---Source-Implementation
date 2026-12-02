@@ -1,0 +1,93 @@
+100000 avaliações, 20 sementes, DAGs sintéticos. Reexecução da semente 0 igual ao exp. 8: sim
+Medianas entre sementes. g99: geração em que 99% da melhora total foi obtida. gult: geração da última melhora.
+IQR e distintos: população final da semente 0 (IQR do makespan; fração de valores distintos de makespan).
+
+== n30P4c0.5 (HEFT = 242.81)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398     76     86    203.92   24.04        33%
+B pop100 elite50                                         1998    224    250    204.33   49.44        46%
+C1 pop100 elite1 k=2, pais vizinhos                       999    208    220    203.37   25.29        92%
+C2 pop100 elite1 k=3, pais vizinhos                       999    132    132    206.04   26.30        73%
+C3 pop100 elite1 k=2, pais torneio2                       999    108    119    204.41   21.91        75%
+C4 pop100 elite1 k=3, pais torneio3                       999    258    317    204.30   17.52        70%
+A pop500 elite50 (paper) | sem HEFT                       398     74     82    203.73   21.78        39%
+B pop100 elite50 | sem HEFT                              1998    100    114    205.79   28.33        38%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999     58     65    206.24   13.15        46%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999     48     52    207.33    5.33        28%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999     94    132    204.09   19.25        74%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999     48     52    208.16    8.09        37%
+
+== n30P4c2.0 (HEFT = 349.58)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398    116    116    318.23   54.86        37%
+B pop100 elite50                                         1998    163    163    327.84   75.35        43%
+C1 pop100 elite1 k=2, pais vizinhos                       999    501    501    322.85   45.62        90%
+C2 pop100 elite1 k=3, pais vizinhos                       999    144    144    325.25   41.86        52%
+C3 pop100 elite1 k=2, pais torneio2                       999    476    513    317.97   43.45        93%
+C4 pop100 elite1 k=3, pais torneio3                       999    185    185    323.44   22.48        41%
+A pop500 elite50 (paper) | sem HEFT                       398    158    170    302.38   79.99        41%
+B pop100 elite50 | sem HEFT                              1998    194    198    323.59   82.38        42%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999    211    226    319.80   51.16        72%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999    177    280    321.65   30.52        40%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999    470    534    306.61   44.47        87%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999    181    224    313.84   37.47        45%
+
+== n60P4c1.0 (HEFT = 374.27)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398    362    363    338.15   62.93        51%
+B pop100 elite50                                         1998    965   1041    337.23   69.20        49%
+C1 pop100 elite1 k=2, pais vizinhos                       999    748    800    338.64   31.01        98%
+C2 pop100 elite1 k=3, pais vizinhos                       999    819    820    332.40   14.96        89%
+C3 pop100 elite1 k=2, pais torneio2                       999    714    750    345.22   35.03       100%
+C4 pop100 elite1 k=3, pais torneio3                       999    781    880    333.04   16.31        83%
+A pop500 elite50 (paper) | sem HEFT                       398    340    374    348.13   56.50        47%
+B pop100 elite50 | sem HEFT                              1998    559    772    354.76   49.94        44%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999    638    869    343.05   36.93        94%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999    670    860    344.62   17.61        74%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999    772    872    349.19   40.47        98%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999    682    824    346.65   29.83        71%
+
+== n60P8c2.0 (HEFT = 415.83)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398    355    360    390.34   87.50        51%
+B pop100 elite50                                         1998    914    983    387.87   93.79        46%
+C1 pop100 elite1 k=2, pais vizinhos                       999    792    835    395.85   44.30        93%
+C2 pop100 elite1 k=3, pais vizinhos                       999    678    682    390.16   19.56        86%
+C3 pop100 elite1 k=2, pais torneio2                       999    816    816    403.21   38.20        95%
+C4 pop100 elite1 k=3, pais torneio3                       999    666    832    389.08   22.94        94%
+A pop500 elite50 (paper) | sem HEFT                       398    346    381    426.55   69.01        48%
+B pop100 elite50 | sem HEFT                              1998    881   1217    421.76   93.53        53%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999    642    831    425.81   41.18        82%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999    633    788    426.17   41.16        79%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999    624    868    430.86   43.10        93%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999    480    768    416.00   37.98        65%
+
+== n100P4c0.5 (HEFT = 599.71)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398    362    372    564.60   76.57        62%
+B pop100 elite50                                         1998   1068   1144    566.19   64.05        51%
+C1 pop100 elite1 k=2, pais vizinhos                       999    885    908    569.81   27.18        97%
+C2 pop100 elite1 k=3, pais vizinhos                       999    771    844    563.12   20.75        97%
+C3 pop100 elite1 k=2, pais torneio2                       999    776    783    573.32   49.37        99%
+C4 pop100 elite1 k=3, pais torneio3                       999    900    900    561.35   25.15        96%
+A pop500 elite50 (paper) | sem HEFT                       398    342    374    526.11   75.29        77%
+B pop100 elite50 | sem HEFT                              1998   1112   1882    522.13   53.17        50%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999    874    954    519.93   41.60        95%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999    741    934    520.30   17.24        88%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999    730    882    531.14   33.87        99%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999    678    932    515.05   28.43        80%
+
+== n100P8c1.0 (HEFT = 493.37)
+                                                     gerações    g99   gult     final     IQR  distintos
+A pop500 elite50 (paper)                                  398    332    332    488.77   74.02        50%
+B pop100 elite50                                         1998   1682   1682    486.17   76.15        48%
+C1 pop100 elite1 k=2, pais vizinhos                       999    500    500    492.21   36.89        98%
+C2 pop100 elite1 k=3, pais vizinhos                       999    748    748    489.66   20.90        95%
+C3 pop100 elite1 k=2, pais torneio2                       999      0      0    493.11   47.25       100%
+C4 pop100 elite1 k=3, pais torneio3                       999    744    744    490.45   24.10        93%
+A pop500 elite50 (paper) | sem HEFT                       398    352    388    488.90   64.78        60%
+B pop100 elite50 | sem HEFT                              1998   1366   1660    474.50  107.29        48%
+C1 pop100 elite1 k=2, pais vizinhos | sem HEFT            999    652    919    488.52   39.89        97%
+C2 pop100 elite1 k=3, pais vizinhos | sem HEFT            999    782    926    479.75   23.97        85%
+C3 pop100 elite1 k=2, pais torneio2 | sem HEFT            999    817    918    490.90   61.65        99%
+C4 pop100 elite1 k=3, pais torneio3 | sem HEFT            999    667    870    480.60   44.28        76%

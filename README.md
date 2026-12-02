@@ -22,7 +22,8 @@ Este fork preserva a implementação original acima e adiciona: (1) ajustes mín
 | `experimentos/ga_lab.py` | Instâncias, decodificação, aptidão, HEFT, operadores (cruzamento, mutação) e GA genérico com seleção configurável |
 | `experimentos/moo_lab.py` | Modelo de energia por nível VRF, hipervolume, R²GA de soma ponderada e NSGA-II |
 | `experimentos/workflows.py` | Conversão dos XMLs de `R2GA/`, lidos pelo `readfile` de `R2GA/UTIL/genericutils.py` |
-| `experimentos/experimento*.py` | Experimentos 1 a 9 |
+| `experimentos/experimento*.py` | Experimentos 1 a 10 |
+| `experimentos/grafico_convergencia.py` | Gráficos do experimento 10, gravados em `resultados/convergencia/` |
 | `experimentos/resultados/` | Saídas textuais dos experimentos |
 | `experimentos/slides/` | `R2GA_2VA_experimentos` (resumo dos experimentos 1 a 7) e `R2GA_multiobjetivo` (do mono-objetivo ao NSGA-II com Pareto), em `.pptx` e `.pdf`, com os scripts geradores `build_2va.js` e `build_multiobjetivo.js`. Números dos exps. 4 a 7 anteriores à troca do leitor de workflows |
 
@@ -156,6 +157,32 @@ Ganho médio do makespan sobre o HEFT [M]:
 
 As duas variantes mono-objetivo são melhores que o NSGA-II nas 5 instâncias (p < 0,05).
 
+### Convergência no mono-objetivo (experimento 10)
+
+DAGs sintéticos, 100 mil avaliações. Melhor makespan por geração a partir dos históricos do exp. 8 (20 sementes); distribuição da população pela reexecução da semente 0.
+
+Geração da última melhora, com semente HEFT (mediana; entre parênteses, fração do orçamento) [M]:
+
+| Instância | 500, elite 50% | 100, elite 50% | 100, elite 1, k=3, pais torneio |
+|---|---|---|---|
+| n30P4c0.5 | 86 (22%) | 250 (13%) | 317 (32%) |
+| n30P4c2.0 | 116 (30%) | 163 (8%) | 185 (19%) |
+| n60P4c1.0 | 363 (91%) | 1041 (52%) | 880 (88%) |
+| n60P8c2.0 | 360 (91%) | 983 (49%) | 832 (83%) |
+| n100P4c0.5 | 372 (93%) | 1144 (57%) | 900 (90%) |
+| n100P8c1.0 | 332 (83%) | 1682 (84%) | 744 (74%) |
+
+- População 100 com elite 50%: cerca de metade da população final tem o mesmo makespan do melhor nas 6 instâncias (semente 0, com HEFT).
+- n30P4c2.0 indica convergência prematura: população 100 com elite 50% termina em 327,8 e elite 1 com k=2 e pais por torneio em 318,0.
+- Instâncias de 60 e 100 tarefas: sem estabilização clara.
+- Elite 1 reduz a concentração, sem eliminar a estabilização precoce (n30P4c0.5 sem HEFT, k=3).
+
+![Melhor indivíduo por geração](experimentos/resultados/convergencia/melhor_com_heft.png)
+
+![Boxplot da população por geração](experimentos/resultados/convergencia/boxplot_com_heft.png)
+
+Versões sem semente HEFT: `melhor_sem_heft.png` e `boxplot_sem_heft.png`.
+
 ## Limitações
 
 - Instâncias sintéticas e modelo de energia são próprios deste fork; os resultados não são comparáveis diretamente aos do artigo.
@@ -191,6 +218,8 @@ python3 experimento6.py 50000 15    > resultados/resultado_exp6_nsga2.txt      #
 python3 experimento7.py             > resultados/resultado_exp7_ablacao.txt    # ~22 min
 python3 experimento8.py 100000 20   > resultados/resultado_exp8_torneio.txt    # ~1h45
 python3 experimento9.py             > resultados/resultado_exp9_mono_vs_multi.txt  # ~2 min, requer exp6_frentes.pkl
+python3 experimento10.py                                                           # ~2 min, requer o .pkl completo do exp. 8
+python3 grafico_convergencia.py                                                    # requer matplotlib e exp10_dados.pkl
 ```
 
 - Cada script imprime a tabela somente ao final.
