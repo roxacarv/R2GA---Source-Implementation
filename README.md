@@ -22,8 +22,9 @@ Este fork preserva a implementação original acima e adiciona: (1) ajustes mín
 | `experimentos/ga_lab.py` | Instâncias, decodificação, aptidão, HEFT, operadores (cruzamento, mutação) e GA genérico com seleção configurável |
 | `experimentos/moo_lab.py` | Modelo de energia por nível VRF, hipervolume, R²GA de soma ponderada e NSGA-II |
 | `experimentos/workflows.py` | Conversão dos XMLs de `R2GA/`, lidos pelo `readfile` de `R2GA/UTIL/genericutils.py` |
-| `experimentos/experimento*.py` | Experimentos 1 a 10 |
+| `experimentos/experimento*.py` | Experimentos 1 a 11 |
 | `experimentos/grafico_convergencia.py` | Gráficos do experimento 10, gravados em `resultados/convergencia/` |
+| `experimentos/grafico_nsga2.py` | Gráficos do experimento 11, gravados em `resultados/convergencia/` |
 | `experimentos/resultados/` | Saídas textuais dos experimentos |
 | `experimentos/slides/` | `R2GA_2VA_experimentos` (resumo dos experimentos 1 a 7) e `R2GA_multiobjetivo` (do mono-objetivo ao NSGA-II com Pareto), em `.pptx` e `.pdf`, com os scripts geradores `build_2va.js` e `build_multiobjetivo.js`. Números dos exps. 4 a 7 anteriores à troca do leitor de workflows |
 
@@ -183,6 +184,25 @@ Geração da última melhora, com semente HEFT (mediana; entre parênteses, fra�
 
 Versões sem semente HEFT: `melhor_sem_heft.png` e `boxplot_sem_heft.png`.
 
+### Convergência no NSGA-II (experimento 11)
+
+DAGs sintéticos do exp. 6, 50 mil avaliações, 15 sementes, população 100. Frentes iguais às do exp. 6 [M].
+
+| Instância | HV inicial | HV final | Gerações | g99 |
+|---|---|---|---|---|
+| n30P4 | 0,167 | 0,770 | 499 | 413 |
+| n60P4 | 0,160 | 0,646 | 499 | 425 |
+| n100P4 | 0,159 | 0,644 | 499 | 450 |
+
+HV: hipervolume da população. g99: geração em que 99% da melhora total foi obtida. Valores em mediana entre sementes.
+
+- O hipervolume continua melhorando no final da execução, sem sinal de convergência prematura [I].
+- n30, semente 0 (HEFT = 218,58), menor makespan final: mono elite 50% 201,57; mono elite 1, k=3, pais torneio 195,76; NSGA-II 208,34 [M].
+
+![Hipervolume por geração](experimentos/resultados/convergencia/nsga2_hipervolume.png)
+
+![População por geração](experimentos/resultados/convergencia/nsga2_boxplot.png)
+
 ## Limitações
 
 - Instâncias sintéticas e modelo de energia são próprios deste fork; os resultados não são comparáveis diretamente aos do artigo.
@@ -220,6 +240,8 @@ python3 experimento8.py 100000 20   > resultados/resultado_exp8_torneio.txt    #
 python3 experimento9.py             > resultados/resultado_exp9_mono_vs_multi.txt  # ~2 min, requer exp6_frentes.pkl
 python3 experimento10.py                                                           # ~2 min, requer o .pkl completo do exp. 8
 python3 grafico_convergencia.py                                                    # requer matplotlib e exp10_dados.pkl
+python3 experimento11.py                                                           # ~7 min, requer exp6_frentes.pkl
+python3 grafico_nsga2.py                                                           # requer matplotlib e exp11_dados.pkl
 ```
 
 - Cada script imprime a tabela somente ao final.

@@ -1,0 +1,11 @@
+NSGA-II, 50000 avaliações, 15 sementes. Frentes iguais às do exp. 6: sim
+Hipervolume da população por geração. Medianas entre sementes. g99: geração com 99% da melhora total.
+          HV inicial  HV final  gerações   g99
+n30P4          0.167     0.770       499   413
+n60P4          0.160     0.646       499   425
+n100P4         0.159     0.644       499   450
+
+Instância n30, semente 0 (HEFT = 218.58). Melhor makespan final:
+  B pop100 elite50                          201.57
+  C4 pop100 elite1 k=3, pais torneio3       195.76
+  NSGA-II (menor makespan da população)     208.34

@@ -111,12 +111,13 @@ def crowding(F, rank):
             if span > 0 and len(o) > 2: d[o[1:-1]] += (F[o[2:], k] - F[o[:-2], k]) / span
     return d
 
-def nsga2(inst, orc, seed, refs, N=100, sem=True):
+def nsga2(inst, orc, seed, refs, N=100, sem=True, observador=None):
     rng = np.random.default_rng(seed); n = inst['n']
     pop = [rng.random(3 * n) for _ in range(N)]; 
     if sem: pop[0] = semente(inst, 0, rng); pop[1] = semente(inst, L - 1, rng)
     F = np.array([avaliar(inst, c) for c in pop]); aval = N; todos = [tuple(x) for x in F]
     rank = ordenar_nd(F); cd = crowding(F, rank)
+    if observador: observador(aval, pop, F)            # só lê a população; não usa o rng
     def torneio():
         i, j = rng.integers(0, N, 2)
         return i if (rank[i], -cd[i]) < (rank[j], -cd[j]) else j
@@ -128,4 +129,5 @@ def nsga2(inst, orc, seed, refs, N=100, sem=True):
         P2 = pop + fil; F2 = np.vstack([F, Ff]); r2 = ordenar_nd(F2); c2 = crowding(F2, r2)
         sel = sorted(range(len(P2)), key=lambda i: (r2[i], -c2[i]))[:N]
         pop = [P2[i] for i in sel]; F = F2[sel]; rank = r2[sel]; cd = crowding(F, rank)
+        if observador: observador(aval, pop, F)
     return todos
